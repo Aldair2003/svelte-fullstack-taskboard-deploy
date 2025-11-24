@@ -106,23 +106,39 @@ npm run lint     # tsc --noEmit
 
 ---
 
-## 8. Estrategia de despliegue que seguiré
+## 8. Despliegue en producción
 
-- **Frontend:** Vercel o Netlify (Vite se configura solo).  
-- **Backend:** Railway o Render (Node.js + Express + build TypeScript).  
-- **Firebase:** ya listo con Firestore, Auth y reglas; solo debo desplegar `firestore.rules` e `indexes`.  
-- **CDN de archivos:** Cloudinary ya integrado; basta con configurar las llaves en producción.
+La aplicación está completamente desplegada y funcionando en producción:
+
+- **Frontend:** [https://taskpucem.vercel.app/](https://taskpucem.vercel.app/) (Vercel)  
+  - Configurado con `vercel.json` para manejar el routing de SPA (Single Page Application), evitando errores 404 al recargar rutas.
+  - Variables de entorno: `VITE_API_BASE` apuntando al backend en Railway.
+- **Backend:** `https://svelte-fullstack-taskboard-deploy-production.up.railway.app` (Railway)  
+  - Node.js + Express con build TypeScript.
+  - Variables de entorno: Firebase Admin SDK, Cloudinary, CORS configurado para el dominio de Vercel.
+- **Firebase:** Firestore, Auth y reglas desplegadas y funcionando.  
+- **CDN de archivos:** Cloudinary integrado y operativo en producción.
 
 ---
 
-## 9. Próximos pasos
+## 9. Acceso a la aplicación
+
+La aplicación está disponible en producción:
+
+🔗 **URL de producción:** [https://taskpucem.vercel.app/](https://taskpucem.vercel.app/)
+
+Puedes registrarte con tu correo electrónico y comenzar a gestionar tus tareas inmediatamente. Todas las funcionalidades están operativas: autenticación, CRUD de tareas, adjuntos con previsualización, filtros, búsqueda y modo oscuro.
+
+---
+
+## 10. Próximos pasos
 
 - **Video demostrativo:** Mostraré autenticación, creación, filtros, previews y eliminaciones en un recorrido completo.
 - **Monitoreo adicional:** Analizaré logs del backend y métricas de uso para validar rendimiento post-despliegue.
 
 ---
 
-## 10. Conclusión personal
+## 11. Conclusión personal
 
 Este proyecto es la suma de todo lo aprendido en la PUCEM hasta 8vo semestre. Cada commit refleja horas de diseño, pruebas y pulido para entregar un resultado profesional. Me enorgullece decir que:
 
