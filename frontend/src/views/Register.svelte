@@ -5,6 +5,7 @@
 	import { onAuthStateChanged } from 'firebase/auth';
 	import { onMount } from 'svelte';
 	import { notificationStore } from '../stores/notificationStore';
+	import { getFirebaseErrorMessage } from '../lib/utils/authErrors';
 
 	let email = '';
 	let password = '';
@@ -34,7 +35,8 @@
 			await AuthController.register(email, password);
 			notificationStore.show('¡Registro exitoso! Revisa tu correo para confirmar tu cuenta.', 'success');
 		} catch (err) {
-			const message = err instanceof Error ? err.message : 'Ocurrió un error';
+			const firebaseMessage = getFirebaseErrorMessage(err);
+			const message = firebaseMessage ?? (err instanceof Error ? err.message : 'Ocurrió un error al registrar la cuenta');
 			error = message;
 			notificationStore.show(message, 'error');
 		} finally {
@@ -49,9 +51,15 @@
 			await AuthController.loginWithGoogle();
 			notificationStore.show('Sesión iniciada con Google', 'success');
 		} catch (err) {
-			const message = err instanceof Error ? err.message : 'Error al iniciar sesión con Google';
-			error = message;
-			notificationStore.show(message, 'error');
+			const firebaseMessage = getFirebaseErrorMessage(err);
+			// Si el usuario cerró el popup, no mostrar error
+			if (firebaseMessage === null) {
+				// No hacer nada, fue una acción intencional del usuario
+			} else {
+				const message = firebaseMessage || 'Error al iniciar sesión con Google';
+				error = message;
+				notificationStore.show(message, 'error');
+			}
 			loading = false;
 		}
 	}

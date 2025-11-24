@@ -5,6 +5,7 @@
 	import { AuthController } from '../controllers/AuthController';
 	import { auth } from '../lib/firebase';
 	import { notificationStore } from '../stores/notificationStore';
+	import { getFirebaseErrorMessage } from '../lib/utils/authErrors';
 
 	let email = '';
 	let password = '';
@@ -28,7 +29,8 @@
 			await AuthController.login(email, password);
 			notificationStore.show('¡Bienvenido de nuevo!', 'success');
 		} catch (err) {
-			const message = err instanceof Error ? err.message : 'Ocurrió un error';
+			const firebaseMessage = getFirebaseErrorMessage(err);
+			const message = firebaseMessage ?? (err instanceof Error ? err.message : 'Ocurrió un error al iniciar sesión');
 			error = message;
 			notificationStore.show(message, 'error');
 		} finally {
@@ -43,9 +45,15 @@
 			await AuthController.loginWithGoogle();
 			notificationStore.show('Sesión iniciada con Google', 'success');
 		} catch (err) {
-			const message = err instanceof Error ? err.message : 'Error al iniciar sesión con Google';
-			error = message;
-			notificationStore.show(message, 'error');
+			const firebaseMessage = getFirebaseErrorMessage(err);
+			// Si el usuario cerró el popup, no mostrar error
+			if (firebaseMessage === null) {
+				// No hacer nada, fue una acción intencional del usuario
+			} else {
+				const message = firebaseMessage || 'Error al iniciar sesión con Google';
+				error = message;
+				notificationStore.show(message, 'error');
+			}
 			loading = false;
 		}
 	}
